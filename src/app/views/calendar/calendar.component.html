@@ -1,0 +1,82 @@
+
+<div class="container-fluid">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Calendar</h3>
+      <p class="text-body-secondary mb-0">
+        Manage your schedule and upcoming tasks.
+      </p>
+    </div>
+
+    <button class="btn btn-primary" (click)="goToToday()">
+      Today
+    </button>
+  </div>
+
+  <!-- Calendar Card -->
+  <div class="card">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <button class="btn btn-light" (click)="previousMonth()">
+        &#8592;
+      </button>
+
+      <h5 class="mb-0 fw-bold">{{ monthYear }}</h5>
+
+      <button class="btn btn-light" (click)="nextMonth()">
+        &#8594;
+      </button>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Week Days -->
+      <div class="calendar-grid calendar-weekdays">
+        <div *ngFor="let day of weekDays" class="calendar-cell">
+          {{ day }}
+        </div>
+      </div>
+
+      <!-- Calendar Dates -->
+      <div class="calendar-grid">
+
+        <div
+          *ngFor="let day of calendarDays"
+          class="calendar-cell calendar-date"
+          [class.other-month]="!day.currentMonth"
+          [class.today]="day.isToday">
+
+          <span class="date-number">{{ day.date }}</span>
+
+          <div *ngIf="day.isToday" class="today-label">
+            Today
+          </div>
+
+          <div *ngFor="let task of day.tasks"
+               class="calendar-task"
+               [ngClass]="{
+                 'task-high': task.priority === 'High',
+                 'task-medium': task.priority === 'Medium',
+                 'task-low': task.priority === 'Low'
+               }"
+               [title]="task.title">
+            {{ task.title }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="d-flex flex-wrap gap-4 mt-3">
+    <span><span class="legend-dot bg-danger"></span> High Priority</span>
+    <span><span class="legend-dot bg-warning"></span> Medium Priority</span>
+    <span><span class="legend-dot bg-info"></span> Low Priority</span>
+  </div>
+
+</div>

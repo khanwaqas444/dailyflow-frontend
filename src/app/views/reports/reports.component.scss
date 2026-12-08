@@ -1,0 +1,91 @@
+
+.report-card {
+  height: 100%;
+  border: 1px solid var(--cui-border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.report-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.icon-primary {
+  background: rgba(50, 31, 219, 0.12);
+  color: #321fdb;
+}
+
+.icon-success {
+  background: rgba(46, 184, 92, 0.12);
+  color: #2eb85c;
+}
+
+.icon-warning {
+  background: rgba(249, 177, 21, 0.15);
+  color: #c69500;
+}
+
+.icon-info {
+  background: rgba(51, 153, 255, 0.12);
+  color: #3399ff;
+}
+
+.progress {
+  height: 9px;
+  border-radius: 10px;
+  background: var(--cui-tertiary-bg);
+  overflow: hidden;
+}
+
+.progress-bar {
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.card-header {
+  padding: 16px 20px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.table th {
+  font-size: 13px;
+  color: var(--cui-secondary-color);
+  font-weight: 600;
+}
+
+.table td {
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .report-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+}

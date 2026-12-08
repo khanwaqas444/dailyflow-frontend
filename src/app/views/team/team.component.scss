@@ -1,0 +1,58 @@
+
+.member-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(50, 31, 219, 0.12);
+  color: var(--cui-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid var(--cui-border-color);
+}
+
+.card-header {
+  padding: 16px 20px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cui-secondary-color);
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 14px;
+}
+
+.table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--cui-tertiary-bg);
+}
+
+@media (max-width: 576px) {
+  .card-body {
+    padding: 14px;
+  }
+
+  .member-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 11px;
+  }
+}

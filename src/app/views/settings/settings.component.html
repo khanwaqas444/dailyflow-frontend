@@ -1,0 +1,256 @@
+
+<div class="settings-page">
+
+  <div class="settings-header">
+    <div>
+      <h2>Settings</h2>
+      <p>Manage your account and application preferences.</p>
+    </div>
+
+    <div class="settings-avatar">
+      {{ profile.name.charAt(0) }}
+    </div>
+  </div>
+
+  <div class="settings-layout">
+
+    <!-- Settings Navigation -->
+    <aside class="settings-nav">
+      <div class="nav-heading">ACCOUNT SETTINGS</div>
+
+      <a href="#profile" class="settings-nav-item active">
+        <span class="nav-icon">👤</span>
+        <span>Profile Information</span>
+      </a>
+
+      <a href="#preferences" class="settings-nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Preferences</span>
+      </a>
+
+      <a href="#notifications" class="settings-nav-item">
+        <span class="nav-icon">🔔</span>
+        <span>Notifications</span>
+      </a>
+
+      <div class="settings-nav-footer">
+        <span class="status-dot"></span>
+        Your account is active
+      </div>
+    </aside>
+
+    <!-- Main Settings Content -->
+    <main class="settings-content">
+
+      <div *ngIf="message" class="success-message">
+        <span>✓</span>
+        {{ message }}
+      </div>
+
+      <!-- Profile -->
+      <section class="settings-card" id="profile">
+
+        <div class="settings-card-header">
+          <div class="section-icon profile-icon">👤</div>
+
+          <div>
+            <h3>Profile Information</h3>
+            <p>Update your personal details and account information.</p>
+          </div>
+        </div>
+
+        <div class="settings-card-body">
+
+          <div class="profile-preview">
+            <div class="profile-avatar">
+              {{ profile.name.charAt(0) }}
+            </div>
+
+            <div>
+              <h4>{{ profile.name }}</h4>
+              <p>{{ profile.jobTitle }}</p>
+            </div>
+          </div>
+
+          <form class="settings-form" (ngSubmit)="saveProfile()">
+
+            <div class="form-field">
+              <label for="fullName">Full Name</label>
+              <input
+                id="fullName"
+                type="text"
+                name="name"
+                [(ngModel)]="profile.name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                [(ngModel)]="profile.email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="jobTitle">Job Title</label>
+              <input
+                id="jobTitle"
+                type="text"
+                name="jobTitle"
+                [(ngModel)]="profile.jobTitle"
+                placeholder="Enter your job title"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="timezone">Timezone</label>
+              <select
+                id="timezone"
+                name="timezone"
+                [(ngModel)]="profile.timezone"
+              >
+                <option value="Asia/Kolkata">India (IST)</option>
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">New York</option>
+                <option value="Europe/London">London</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="save-button">
+                Save Profile
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- Preferences -->
+      <section class="settings-card" id="preferences">
+
+        <div class="settings-card-header">
+          <div class="section-icon preferences-icon">⚙️</div>
+
+          <div>
+            <h3>Preferences</h3>
+            <p>Customize how DailyFlow looks and works.</p>
+          </div>
+        </div>
+
+        <div class="settings-card-body">
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Dark Mode</h4>
+              <p>Use a dark appearance for the application.</p>
+            </div>
+
+            <label class="toggle-switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="preferences.darkMode"
+                name="darkMode"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Compact Layout</h4>
+              <p>Reduce spacing to show more content on screen.</p>
+            </div>
+
+            <label class="toggle-switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="preferences.compactLayout"
+                name="compactLayout"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="save-button"
+              (click)="savePreferences()"
+            >
+              Save Preferences
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="settings-card" id="notifications">
+
+        <div class="settings-card-header">
+          <div class="section-icon notification-icon">🔔</div>
+
+          <div>
+            <h3>Notifications</h3>
+            <p>Choose which notifications you want to receive.</p>
+          </div>
+        </div>
+
+        <div class="settings-card-body">
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Email Notifications</h4>
+              <p>Receive important updates through email.</p>
+            </div>
+
+            <label class="toggle-switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="preferences.emailNotifications"
+                name="emailNotifications"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>Task Reminders</h4>
+              <p>Get reminders about upcoming tasks.</p>
+            </div>
+
+            <label class="toggle-switch">
+              <input
+                type="checkbox"
+                [(ngModel)]="preferences.taskReminders"
+                name="taskReminders"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="save-button"
+              (click)="savePreferences()"
+            >
+              Save Notifications
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>

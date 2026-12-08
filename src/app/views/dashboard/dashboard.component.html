@@ -1,0 +1,208 @@
+
+<div class="dashboard-page">
+
+  <!-- Page Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Welcome back! Here's what's happening with your tasks.</p>
+    </div>
+
+    <div class="header-date">
+      <span class="date-icon">📅</span>
+      {{ today | date:'EEEE, MMMM d, y' }}
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">📋</div>
+      <div class="stat-info">
+        <p>Total Tasks</p>
+        <h3>{{ totalTasks }}</h3>
+        <span class="stat-caption">All your tasks</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon completed-icon">✓</div>
+      <div class="stat-info">
+        <p>Completed</p>
+        <h3>{{ completedTasks }}</h3>
+        <span class="stat-caption">Tasks completed</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending-icon">⏳</div>
+      <div class="stat-info">
+        <p>Pending</p>
+        <h3>{{ pendingTasks }}</h3>
+        <span class="stat-caption">Tasks remaining</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon overdue-icon">⚠</div>
+      <div class="stat-info">
+        <p>Overdue</p>
+        <h3>{{ overdueTasks }}</h3>
+        <span class="stat-caption">Past due date</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dashboard-content">
+
+    <!-- Task Overview -->
+    <section class="dashboard-card task-overview">
+
+      <div class="card-header">
+        <div>
+          <h3>Task Overview</h3>
+          <p>Your productivity at a glance</p>
+        </div>
+
+        <a routerLink="/tasks" class="view-all-link">
+          View Tasks →
+        </a>
+      </div>
+
+      <div class="completion-summary">
+        <div>
+          <span class="completion-label">Completion Rate</span>
+          <h2>{{ completionRate }}%</h2>
+        </div>
+
+        <div class="completion-badge">
+          {{ completedTasks }} / {{ totalTasks }}
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="completionRate">
+        </div>
+      </div>
+
+      <div class="progress-labels">
+        <span>Completed</span>
+        <span>{{ completionRate }}%</span>
+      </div>
+
+      <div class="overview-divider"></div>
+
+      <div class="overview-footer">
+        <div>
+          <span class="footer-dot completed-dot"></span>
+          Completed
+        </div>
+
+        <strong>{{ completedTasks }}</strong>
+      </div>
+
+      <div class="overview-footer">
+        <div>
+          <span class="footer-dot pending-dot"></span>
+          Pending
+        </div>
+
+        <strong>{{ pendingTasks }}</strong>
+      </div>
+
+    </section>
+
+    <!-- Upcoming Tasks -->
+    <section class="dashboard-card upcoming-tasks">
+
+      <div class="card-header">
+        <div>
+          <h3>Upcoming Tasks</h3>
+          <p>Tasks you need to focus on</p>
+        </div>
+
+        <a routerLink="/tasks" class="view-all-link">
+          View All →
+        </a>
+      </div>
+
+      <div *ngIf="upcomingTasks.length === 0" class="empty-state">
+        <div class="empty-icon">🎉</div>
+        <h4>You're all caught up!</h4>
+        <p>No pending tasks to show.</p>
+      </div>
+
+      <div
+        class="upcoming-task"
+        *ngFor="let task of upcomingTasks">
+
+        <div class="task-check">
+          <span></span>
+        </div>
+
+        <div class="upcoming-task-info">
+          <h4>{{ task.title }}</h4>
+          <p>{{ task.dueDate | date:'MMM d, y' }}</p>
+        </div>
+
+        <span
+          class="priority-badge"
+          [ngClass]="task.priority.toLowerCase()">
+          {{ task.priority }}
+        </span>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Quick Actions -->
+  <section class="quick-actions-section">
+
+    <div class="card-header">
+      <div>
+        <h3>Quick Actions</h3>
+        <p>Get things done faster</p>
+      </div>
+    </div>
+
+    <div class="quick-actions-grid">
+
+      <a routerLink="/tasks" class="quick-action-card">
+        <div class="quick-action-icon add-task-icon">＋</div>
+        <div>
+          <h4>Manage Tasks</h4>
+          <p>Create and organize tasks</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </a>
+
+      <a routerLink="/calendar" class="quick-action-card">
+        <div class="quick-action-icon calendar-action-icon">📅</div>
+        <div>
+          <h4>Open Calendar</h4>
+          <p>Check your schedule</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </a>
+
+      <a routerLink="/reports" class="quick-action-card">
+        <div class="quick-action-icon reports-action-icon">📊</div>
+        <div>
+          <h4>View Reports</h4>
+          <p>Track your productivity</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </a>
+
+    </div>
+
+  </section>
+
+</div>

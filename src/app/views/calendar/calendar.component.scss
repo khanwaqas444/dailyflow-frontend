@@ -1,0 +1,124 @@
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+  background: var(--cui-tertiary-bg);
+  border: 1px solid var(--cui-border-color);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.calendar-cell {
+  min-width: 0;
+  padding: 12px;
+  border-right: 1px solid var(--cui-border-color);
+  border-bottom: 1px solid var(--cui-border-color);
+}
+
+.calendar-weekdays .calendar-cell {
+  text-align: center;
+  font-weight: 600;
+  color: var(--cui-secondary-color);
+  border-bottom: none;
+}
+
+.calendar-grid:not(.calendar-weekdays) {
+  border-left: 1px solid var(--cui-border-color);
+  border-top: 1px solid var(--cui-border-color);
+}
+
+.calendar-date {
+  min-height: 125px;
+  background: var(--cui-card-bg);
+  transition: background 0.2s ease;
+}
+
+.calendar-date:hover {
+  background: var(--cui-tertiary-bg);
+}
+
+.date-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+.other-month {
+  background: var(--cui-tertiary-bg);
+  opacity: 0.55;
+}
+
+.today .date-number {
+  background: var(--cui-primary);
+  color: #fff;
+}
+
+.today-label {
+  color: var(--cui-primary);
+  font-size: 11px;
+  font-weight: 600;
+  margin: 3px 0 6px;
+}
+
+.calendar-task {
+  margin-top: 7px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-high {
+  background: #fce4e4;
+  color: #c62828;
+}
+
+.task-medium {
+  background: #fff1d6;
+  color: #9a6700;
+}
+
+.task-low {
+  background: #dff3fa;
+  color: #087990;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+@media (max-width: 768px) {
+  .calendar-cell {
+    padding: 5px;
+  }
+
+  .calendar-date {
+    min-height: 90px;
+  }
+
+  .calendar-task {
+    font-size: 9px;
+    padding: 3px;
+  }
+
+  .date-number {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+}

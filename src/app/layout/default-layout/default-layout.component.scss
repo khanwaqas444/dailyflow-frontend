@@ -1,0 +1,40 @@
+
+.dailyflow-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.dailyflow-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #6258e8;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dailyflow-brand-text {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.dailyflow-brand-small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #6258e8;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}

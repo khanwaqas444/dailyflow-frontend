@@ -1,0 +1,234 @@
+
+<div class="container-fluid">
+
+  <!-- Page Header -->
+  <div class="mb-4">
+    <h3 class="fw-bold mb-1">Reports & Analytics</h3>
+    <p class="text-body-secondary mb-0">
+      Track your productivity and task performance.
+    </p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row">
+
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card report-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="text-body-secondary">Total Tasks</div>
+              <h2 class="fw-bold mt-3 mb-1">{{ totalTasks }}</h2>
+              <small class="text-body-secondary">All created tasks</small>
+            </div>
+            <div class="report-icon icon-primary">
+              <i class="cil-list"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card report-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="text-body-secondary">Completed</div>
+              <h2 class="fw-bold mt-3 mb-1">{{ completedTasks }}</h2>
+              <small class="text-success">Successfully completed</small>
+            </div>
+            <div class="report-icon icon-success">
+              <i class="cil-check-circle"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card report-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="text-body-secondary">Pending</div>
+              <h2 class="fw-bold mt-3 mb-1">{{ pendingTasks }}</h2>
+              <small class="text-warning">Tasks remaining</small>
+            </div>
+            <div class="report-icon icon-warning">
+              <i class="cil-clock"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card report-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="text-body-secondary">Completion Rate</div>
+              <h2 class="fw-bold mt-3 mb-1">{{ completionRate }}%</h2>
+              <small class="text-body-secondary">Overall progress</small>
+            </div>
+            <div class="report-icon icon-info">
+              <i class="cil-chart-pie"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Progress Section -->
+  <div class="row">
+
+    <div class="col-lg-7 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <strong>Task Completion Overview</strong>
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-2">
+            <span>Overall Progress</span>
+            <strong>{{ completionRate }}%</strong>
+          </div>
+
+          <div class="progress mb-4" style="height: 12px;">
+            <div
+              class="progress-bar bg-success"
+              role="progressbar"
+              [style.width.%]="completionRate">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3">
+            <span>
+              <span class="status-dot bg-success"></span>
+              Completed Tasks
+            </span>
+            <strong>{{ completedTasks }}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3">
+            <span>
+              <span class="status-dot bg-warning"></span>
+              Pending Tasks
+            </span>
+            <strong>{{ pendingTasks }}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <span>
+              <span class="status-dot bg-danger"></span>
+              Overdue Tasks
+            </span>
+            <strong>{{ overdueTasks }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Priority Overview -->
+    <div class="col-lg-5 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <strong>Priority Distribution</strong>
+        </div>
+
+        <div class="card-body">
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span>High Priority</span>
+              <strong>{{ highPriorityTasks }}</strong>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-danger"
+                [style.width.%]="getPriorityPercentage(highPriorityTasks)">
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span>Medium Priority</span>
+              <strong>{{ mediumPriorityTasks }}</strong>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-warning"
+                [style.width.%]="getPriorityPercentage(mediumPriorityTasks)">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Low Priority</span>
+              <strong>{{ lowPriorityTasks }}</strong>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-info"
+                [style.width.%]="getPriorityPercentage(lowPriorityTasks)">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <strong>Task Summary</strong>
+    </div>
+
+    <div class="card-body">
+      <div *ngIf="totalTasks === 0"
+           class="text-center text-body-secondary py-4">
+        No task data available.
+      </div>
+
+      <div class="table-responsive" *ngIf="totalTasks > 0">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Count</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Total Tasks</td>
+              <td>{{ totalTasks }}</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>{{ completedTasks }}</td>
+              <td>{{ completionRate }}%</td>
+            </tr>
+            <tr>
+              <td>Pending Tasks</td>
+              <td>{{ pendingTasks }}</td>
+              <td>{{ totalTasks ? (pendingTasks / totalTasks * 100 | number:'1.0-0') : 0 }}%</td>
+            </tr>
+            <tr>
+              <td>Overdue Tasks</td>
+              <td>{{ overdueTasks }}</td>
+              <td>{{ totalTasks ? (overdueTasks / totalTasks * 100 | number:'1.0-0') : 0 }}%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,178 +1,512 @@
-# Contributing to CoreUI
+# Contributing to DailyFlow
 
-Looking to contribute something to CoreUI? **Here's how you can help.**
+First of all, thank you for considering contributing to DailyFlow!
 
-Please take a moment to review this document in order to make the contribution process easy and effective for everyone involved.
+DailyFlow is a task management and productivity application designed to help users organize their daily activities, manage tasks, track progress, and improve productivity.
 
-Following these guidelines helps to communicate that you respect the time of the developers managing and developing this open source project. In return, they should reciprocate that respect in addressing your issue or assessing
-patches and features.
+We welcome contributions from developers, students, beginners, and open-source enthusiasts who want to improve the project, fix bugs, suggest new features, enhance the user interface, or improve documentation.
 
-## Using the issue tracker
+Every contribution, whether big or small, is valuable to the project.
 
-The [issue tracker](https://github.com/coreui/coreui-free-angular-admin-template/issues) is
-the preferred channel for [bug reports](#bug-reports), [features requests](#feature-requests)
-and [submitting pull requests](#pull-requests), but please respect the following
-restrictions:
+---
 
-* Please **do not** use the issue tracker for personal support requests.
+## Table of Contents
 
-* Please **do not** post comments consisting solely of "+1" or ":thumbsup:".
-  Use [GitHub's "reactions" feature](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/)
-  instead.
+- About the Project
+- Ways to Contribute
+- Getting Started
+- Development Environment Setup
+- Project Structure
+- Development Guidelines
+- Coding Standards
+- Git Workflow
+- Commit Message Guidelines
+- Reporting Bugs
+- Suggesting Features
+- Pull Request Guidelines
+- Code Review Process
+- Security Guidelines
+- Community Expectations
+- Thank You
 
-## Bug reports
+---
 
-A bug is a _demonstrable problem_ that is caused by the code in the repository.
-Good bug reports are extremely helpful, so thanks!
+## 1. About the Project
 
-Guidelines for bug reports:
+DailyFlow is a full-stack task management application built using modern web technologies and a microservices-based backend architecture.
 
-0. **Validate and lint your code** &mdash; to ensure your problem isn't caused by a simple error in your own code.
+The project aims to provide a simple and organized platform for managing everyday work and improving personal productivity.
 
-1. **Use the GitHub issue search** &mdash; check if the issue has already been reported.
+### Main Features
 
-2. **Check if the issue has been fixed** &mdash; try to reproduce it using the latest `master` or development branch in the repository.
+- User Registration and Login
+- Secure User Authentication
+- Dashboard
+- Task Creation and Management
+- Calendar Management
+- Team Management
+- Reports and Progress Tracking
+- User Profile and Settings
+- Notification Management
 
-3. **Isolate the problem** &mdash; ideally create a [reduced test case](https://css-tricks.com/reduced-test-cases/) and a live example. [This JS Bin](http://jsbin.com/lefey/1/edit?html,output) is a helpful template.
+### Technology Stack
 
+**Frontend**
+- Angular
+- TypeScript
+- HTML5
+- SCSS
+- Bootstrap
+- CoreUI Components
 
-A good bug report shouldn't leave others needing to chase you up for more
-information. Please try to be as detailed as possible in your report. What is
-your environment? What steps will reproduce the issue? What browser(s) and OS
-experience the problem? Do other browsers show the bug differently? What
-would you expect to be the outcome? All these details will help people to fix
-any potential bugs.
+**Backend**
+- Java
+- Spring Boot
+- Spring Boot Microservices
+- Spring Cloud Gateway
+- Netflix Eureka Discovery Server
+- Spring Security
+- JWT Authentication
 
-Example:
+**Database**
+- MySQL
 
-> Short and descriptive example bug report title
->
-> A summary of the issue and the browser/OS environment in which it occurs. If
-> suitable, include the steps required to reproduce the bug.
->
-> 1. This is the first step
-> 2. This is the second step
-> 3. Further steps, etc.
->
-> `<url>` - a link to the reduced test case
->
-> Any other information you want to share that is relevant to the issue being
-> reported. This might include the lines of code that you have identified as
-> causing the bug, and potential solutions (and your opinions on their
-> merits).
+**Additional Technologies and Tools**
+- Redis
+- Docker
+- Jenkins
+- AWS
+- Git and GitHub
+- Maven
+- Node.js and npm
 
-## Feature requests
+---
 
-Feature requests are welcome. Before opening a feature request, please take a
-moment to find out whether your idea fits with the scope and aims of the
-project. It's up to *you* to make a strong case to convince the project's
-developers of the merits of this feature. Please provide as much detail
-and context as possible.
+## 2. Ways to Contribute
 
+There are several ways to contribute to DailyFlow:
 
-## Pull requests
+- Report bugs and unexpected application behavior.
+- Suggest useful features and improvements.
+- Improve the user interface and user experience.
+- Develop new Angular components and pages.
+- Improve backend APIs and microservices.
+- Optimize database queries and application performance.
+- Improve authentication and application security.
+- Write or improve project documentation.
+- Review existing code and suggest improvements.
+- Help test new features and identify issues.
 
-Good pull requests—patches, improvements, new features—are a fantastic
-help. They should remain focused in scope and avoid containing unrelated
-commits.
+You do not need to contribute code to help improve this project. Feedback, documentation, testing, and suggestions are also valuable contributions.
 
-**Please ask first** before embarking on any significant pull request (e.g.
-implementing features, refactoring code, porting to a different language),
-otherwise you risk spending a lot of time working on something that the
-project's developers might not want to merge into the project.
+---
 
-Adhering to the following process is the best way to get your work
-included in the project:
+## 3. Getting Started
 
-1. [Fork](https://help.github.com/fork-a-repo/) the project, clone your fork,
-   and configure the remotes:
+Before contributing, make sure you have the following tools installed:
 
-   ```bash
-   # Clone your fork of the repo into the current directory
-   git clone https://github.com/<your-username>/coreui-vue.git
-   # Navigate to the newly cloned directory
-   cd coreui
-   # Assign the original repo to a remote called "upstream"
-   git remote add upstream https://github.com/coreui/coreui-vue.git
-   ```
+- Git
+- GitHub Account
+- Node.js and npm
+- Angular CLI
+- Java Development Kit (JDK)
+- Apache Maven
+- MySQL
+- Visual Studio Code or another preferred IDE
 
-2. If you cloned a while ago, get the latest changes from upstream:
+Check your installed versions:
 
-   ```bash
-   git checkout master
-   git pull upstream master
-   ```
+```bash
+git --version
+node -v
+npm -v
+java -version
+mvn -version
+ng version
+```
 
-3. Create a new topic branch (off the main project development branch) to
-   contain your feature, change, or fix:
+---
 
-   ```bash
-   git checkout -b <topic-branch-name>
-   ```
+## 4. Development Environment Setup
 
-4. Commit your changes in logical chunks. Please adhere to these [git commit
-   message guidelines](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
-   or your code is unlikely to be merged into the main project. Use Git's
-   [interactive rebase](https://help.github.com/articles/interactive-rebase)
-   feature to tidy up your commits before making them public.
+### Step 1: Fork the Repository
 
-5. Locally merge (or rebase) the upstream development branch into your topic branch:
+Visit the DailyFlow GitHub repository and click the Fork button.
 
-   ```bash
-   git pull [--rebase] upstream master
-   ```
+Repository:
 
-6. Push your topic branch up to your fork:
+https://github.com/khanwaqas444/dailyflow-frontend
 
-   ```bash
-   git push origin <topic-branch-name>
-   ```
+### Step 2: Clone Your Fork
 
-7. [Open a Pull Request](https://help.github.com/articles/using-pull-requests/)
-    with a clear title and description against the `master` branch.
+Replace YOUR_USERNAME with your GitHub username.
 
-**IMPORTANT**: By submitting a patch, you agree to allow the project owners to
-license your work under the terms of the [MIT License](LICENSE).
+```bash
+git clone https://github.com/YOUR_USERNAME/dailyflow-frontend.git
+```
 
-### Semantic Git commit messages
+Navigate to the project directory:
 
-Inspired by Sparkbox's awesome article on
-[semantic commit messages](http://seesparkbox.com/foundry/semantic_commit_messages).
-Please use following commit message format.
+```bash
+cd dailyflow-frontend
+```
 
-* chore (updating npm tasks etc; no production code change) -> ```git test -m 'chore: commit-message-here'```
-* docs (changes to documentation) -> ```git commit -m 'docs: commit-message-here'```
-* feat (new feature) -> ```git commit -m 'feat: commit-message-here'```
-* fix (bug fix) -> ```git commit -m 'fix: commit-message-here'```
-* refactor (refactoring production code) -> ```git commit -m 'refactor: commit-message-here'```
-* style (formatting, missing semi colons, etc; no code change) -> ```git commit -m 'style: commit-message-here'```
-* test (adding missing tests, refactoring tests; no production code change) -> ```git test -m 'refactor: commit-message-here'```
+### Step 3: Install Dependencies
 
-## Code guidelines
+Install the frontend dependencies:
 
-### HTML
+```bash
+npm install
+```
 
-[Adhere to the Code Guide.](http://codeguide.co/#html)
+### Step 4: Run the Frontend
 
-- Use tags and elements appropriate for an HTML5 doctype (e.g., self-closing tags).
-- Use CDNs and HTTPS for third-party JS when possible. We don't use protocol-relative URLs in this case because they break when viewing the page locally via `file://`.
-- Use [WAI-ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) attributes in documentation examples to promote accessibility.
+Start the Angular development server:
 
-### CSS
+```bash
+npm start
+```
 
-[Adhere to the Code Guide.](http://codeguide.co/#css)
+Open your browser:
 
-- When feasible, default color palettes should comply with [WCAG color contrast guidelines](http://www.w3.org/TR/WCAG20/#visual-audio-contrast).
-- Except in rare cases, don't remove default `:focus` styles (via e.g. `outline: none;`) without providing alternative styles. See [this A11Y Project post](http://a11yproject.com/posts/never-remove-css-outlines) for more details.
+```text
+http://localhost:4200
+```
 
-### JS
+### Step 5: Build the Application
 
-- No semicolons (in client-side JS)
-- 2 spaces (no tabs)
-- strict mode
-- "Attractive"
-- Don't use [jQuery event alias convenience methods](https://github.com/jquery/jquery/blob/master/src/event/alias.js) (such as `$().focus()`). Instead, use [`$().trigger(eventType, ...)`](http://api.jquery.com/trigger/) or [`$().on(eventType, ...)`](http://api.jquery.com/on/), depending on whether you're firing an event or listening for an event. (For example, `$().trigger('focus')` or `$().on('focus', function (event) { /* handle focus event */ })`) We do this to be compatible with custom builds of jQuery where the event aliases module has been excluded.
+To create a production build:
 
-## License
+```bash
+npm run build
+```
 
-By contributing your code, you agree to license your contribution under the [MIT License](LICENSE).
+### Backend Setup
+
+The backend is maintained separately in the DailyFlow backend repository.
+
+Backend development requires Java, Maven, MySQL, and the required service configurations.
+
+Before running backend services, configure the appropriate database connections and application properties.
+
+Never commit local database credentials, JWT secrets, API keys, or other sensitive configuration values.
+
+---
+
+## 5. Project Structure
+
+The frontend follows an organized Angular application structure.
+
+```text
+dailyflow-frontend/
+│
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   ├── layout/
+│   │   ├── services/
+│   │   ├── guards/
+│   │   ├── models/
+│   │   └── views/
+│   │
+│   ├── assets/
+│   ├── scss/
+│   ├── environments/
+│   └── index.html
+│
+├── angular.json
+├── package.json
+├── tsconfig.json
+├── README.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+└── LICENSE
+```
+
+The structure may evolve as the application grows.
+
+---
+
+## 6. Development Guidelines
+
+Please follow these guidelines when making changes:
+
+- Keep code simple, readable, and maintainable.
+- Follow the existing project architecture.
+- Use meaningful names for components, variables, methods, and services.
+- Avoid unnecessary duplication of code.
+- Keep frontend components focused on specific responsibilities.
+- Use Angular services for reusable business logic and API communication.
+- Follow proper error-handling practices.
+- Ensure responsive behavior across desktop, tablet, and mobile devices.
+- Test your changes before submitting them.
+- Update documentation whenever necessary.
+
+---
+
+## 7. Coding Standards
+
+### Angular and TypeScript
+
+- Follow Angular recommended coding practices.
+- Use standalone components where appropriate.
+- Use TypeScript interfaces and models for structured data.
+- Keep components and services organized.
+- Use dependency injection appropriately.
+- Avoid unnecessary subscriptions and memory leaks.
+- Use Angular routing and route guards appropriately.
+- Follow consistent naming conventions.
+
+### HTML and SCSS
+
+- Use semantic HTML elements.
+- Maintain accessible markup.
+- Use consistent indentation and formatting.
+- Keep styles organized and reusable.
+- Avoid unnecessary inline styles.
+- Maintain consistent responsive layouts.
+- Follow the existing application design system.
+
+### Java and Spring Boot
+
+- Follow Java naming conventions.
+- Use meaningful class and method names.
+- Separate controller, service, repository, and DTO responsibilities.
+- Validate incoming request data.
+- Handle exceptions appropriately.
+- Follow REST API design principles.
+- Keep sensitive information outside source code.
+- Write maintainable and testable business logic.
+
+### Database
+
+- Use meaningful table and column names.
+- Avoid unnecessary duplicate data.
+- Follow appropriate relational database design.
+- Use parameterized queries and safe data access practices.
+- Avoid committing database passwords or production credentials.
+
+---
+
+## 8. Git Workflow
+
+We recommend creating a separate branch for each feature or bug fix.
+
+### Step 1: Create a Branch
+
+```bash
+git checkout -b feature/feature-name
+```
+
+For bug fixes:
+
+```bash
+git checkout -b fix/bug-description
+```
+
+### Step 2: Make Your Changes
+
+Implement your changes and test them locally.
+
+### Step 3: Check Changed Files
+
+```bash
+git status
+```
+
+### Step 4: Stage Your Changes
+
+```bash
+git add .
+```
+
+### Step 5: Commit Your Changes
+
+```bash
+git commit -m "feat: add new feature"
+```
+
+### Step 6: Push Your Branch
+
+```bash
+git push origin feature/feature-name
+```
+
+### Step 7: Create a Pull Request
+
+Open your fork on GitHub and create a Pull Request against the original DailyFlow repository.
+
+---
+
+## 9. Commit Message Guidelines
+
+Please use clear and meaningful commit messages.
+
+We recommend the following conventional commit prefixes:
+
+| Prefix | Description |
+|---|---|
+| feat | Adding a new feature |
+| fix | Fixing a bug |
+| docs | Documentation changes |
+| style | Formatting and styling changes |
+| refactor | Code restructuring |
+| test | Adding or updating tests |
+| chore | Maintenance and configuration changes |
+| perf | Performance improvements |
+
+Examples:
+
+```bash
+git commit -m "feat: add task calendar page"
+git commit -m "fix: resolve task update issue"
+git commit -m "docs: update project documentation"
+git commit -m "style: improve dashboard layout"
+git commit -m "refactor: organize task service"
+git commit -m "test: add authentication tests"
+```
+
+---
+
+## 10. Reporting Bugs
+
+Bug reports help us identify and resolve problems.
+
+Before submitting a bug report:
+
+1. Check whether the issue has already been reported.
+2. Make sure you are using the latest available project code.
+3. Try to reproduce the issue.
+4. Collect relevant error messages and screenshots.
+5. Provide clear steps to reproduce the problem.
+
+A useful bug report should include:
+
+- A descriptive title.
+- A clear explanation of the issue.
+- Steps to reproduce the problem.
+- Expected behavior.
+- Actual behavior.
+- Browser, operating system, and relevant software versions.
+- Screenshots or error logs, if available.
+
+Please create an issue in the DailyFlow GitHub repository.
+
+---
+
+## 11. Suggesting New Features
+
+Feature suggestions are welcome.
+
+Before submitting a feature request, consider:
+
+- What problem does the feature solve?
+- Why would it be useful to DailyFlow users?
+- How should the feature work?
+- Does it fit the project's overall goals?
+- Are there any possible technical limitations?
+
+Please provide enough information to explain the proposed feature and its expected benefits.
+
+---
+
+## 12. Pull Request Guidelines
+
+Before submitting a Pull Request, make sure:
+
+- Your changes follow the project's coding standards.
+- Your code has been tested locally.
+- There are no unnecessary files or generated build artifacts.
+- No sensitive credentials or configuration secrets are included.
+- Documentation has been updated where required.
+- Your commits have meaningful messages.
+- Your Pull Request describes the changes clearly.
+
+### Pull Request Description
+
+A good Pull Request should explain:
+
+- What has been changed?
+- Why was the change required?
+- Which issues does it address?
+- How can reviewers test the changes?
+- Are there any screenshots or additional details?
+
+Keep Pull Requests focused on a specific feature or fix.
+
+---
+
+## 13. Code Review Process
+
+All submitted Pull Requests may be reviewed before merging.
+
+During code review, maintainers may:
+
+- Check code quality and readability.
+- Verify application behavior.
+- Review security considerations.
+- Request changes or additional tests.
+- Suggest improvements.
+- Approve and merge the contribution.
+
+Please respond professionally to review comments and make requested changes where appropriate.
+
+---
+
+## 14. Security Guidelines
+
+Security is an important part of DailyFlow.
+
+Please follow these practices:
+
+- Never commit passwords, tokens, API keys, or database credentials.
+- Do not expose JWT secrets or private configuration values.
+- Validate user input on the backend.
+- Follow secure authentication and authorization practices.
+- Avoid introducing vulnerable dependencies.
+- Report security vulnerabilities responsibly rather than publishing sensitive exploit details in public discussions.
+
+---
+
+## 15. Community Expectations
+
+We expect all contributors to follow the DailyFlow Code of Conduct.
+
+Contributors should:
+
+- Treat everyone with respect.
+- Communicate professionally.
+- Respect different technical opinions.
+- Provide constructive feedback.
+- Help create a welcoming development environment.
+- Respect the work and contributions of other developers.
+
+Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
+
+---
+
+## 16. License and Third-Party Software
+
+By contributing original work to DailyFlow, you agree that your contributions may be distributed under the project's applicable license, subject to any separate agreements.
+
+DailyFlow uses third-party libraries and frameworks, including Angular and CoreUI.
+
+All third-party software remains subject to its own license terms and copyright notices. Contributors must preserve applicable third-party license notices.
+
+---
+
+## 17. Thank You
+
+Thank you for taking the time to contribute to DailyFlow.
+
+Your feedback, ideas, code improvements, documentation, and testing help make the project better.
+
+We appreciate every contribution and look forward to building DailyFlow together!
+
+---
+
+**Project Name:** DailyFlow
+**Maintainer:** Waqas Khan
+**GitHub Repository:** https://github.com/khanwaqas444/dailyflow-frontend
+
+**Happy Coding!**

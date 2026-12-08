@@ -1,46 +1,122 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct – DailyFlow
 
-## Our Pledge
+## 1. Our Pledge
 
-In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+We are committed to creating an open, welcoming, inclusive, and respectful environment for everyone who contributes to or participates in the DailyFlow project.
 
-## Our Standards
+We believe that every contributor, regardless of their experience level, background, technical knowledge, or personal characteristics, deserves to be treated with respect and professionalism.
 
-Examples of behavior that contributes to creating a positive environment include:
+Our goal is to build a positive development community where people can share ideas, learn new technologies, collaborate, and improve the DailyFlow application together.
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+## 2. Our Standards
 
-Examples of unacceptable behavior by participants include:
+Examples of positive behavior that contribute to a healthy community include:
 
-* The use of sexualized language or imagery and unwelcome sexual attention or advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+- Using welcoming, respectful, and professional language.
+- Being patient and supportive towards beginners and experienced developers.
+- Respecting different technical opinions and approaches.
+- Accepting constructive criticism and feedback positively.
+- Providing helpful suggestions and meaningful code reviews.
+- Sharing knowledge, resources, and development experiences.
+- Taking responsibility for mistakes and learning from them.
+- Focusing on improving the quality, security, and performance of DailyFlow.
+- Communicating clearly and professionally in issues, discussions, and pull requests.
+- Encouraging collaboration, teamwork, and continuous learning.
 
-## Our Responsibilities
+## 3. Unacceptable Behavior
 
-Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.
+The following behaviors are considered unacceptable:
 
-Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful.
+- Harassment, discrimination, or intimidation of any kind.
+- Personal attacks, insulting language, or offensive comments.
+- Trolling, deliberately disrupting discussions, or posting irrelevant content repeatedly.
+- Publishing private or confidential information without permission.
+- Sharing malicious code, harmful links, or misleading technical information.
+- Disrespecting contributors based on their experience, knowledge, or background.
+- Repeatedly ignoring project guidelines or community standards.
+- Any behavior that creates an unsafe, hostile, or unprofessional environment.
 
-## Scope
+## 4. Responsibilities of Contributors
 
-This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.
+All contributors are expected to:
 
-## Enforcement
+- Follow the project's contribution guidelines.
+- Write clean, readable, and maintainable code.
+- Test their changes before submitting pull requests.
+- Provide clear explanations of proposed changes.
+- Avoid committing passwords, API keys, database credentials, or other sensitive information.
+- Respect the intellectual property and licenses of third-party libraries.
+- Keep discussions constructive and focused on project improvements.
+- Report bugs and security concerns responsibly.
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at . The project team will review and investigate all complaints, and will respond in a way that it deems appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.
+## 5. Responsibilities of Project Maintainers
 
-Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.
+Project maintainers are responsible for maintaining a respectful and productive development environment.
 
-## Attribution
+Their responsibilities include:
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]
+- Reviewing reported concerns fairly and professionally.
+- Providing constructive feedback on contributions.
+- Explaining project decisions clearly whenever possible.
+- Taking appropriate action when community standards are violated.
+- Protecting contributors' privacy during the review of complaints.
+- Encouraging meaningful collaboration and participation.
 
-[homepage]: http://contributor-covenant.org
-[version]: http://contributor-covenant.org/version/1/4/
+## 6. Reporting Issues
+
+If you experience or observe unacceptable behavior, please report it through the appropriate communication channel associated with the DailyFlow GitHub repository.
+
+When reporting an issue, provide relevant details such as:
+
+- A description of the incident.
+- The date or context in which it occurred.
+- Relevant GitHub issue, discussion, or pull request links.
+- Any additional information that may help the project maintainer review the concern.
+
+All reports will be reviewed with appropriate care and confidentiality.
+
+## 7. Enforcement
+
+Project maintainers have the responsibility to review violations of this Code of Conduct.
+
+Depending on the seriousness and frequency of the behavior, appropriate actions may include:
+
+1. A warning requesting that the behavior stop.
+2. Removal of inappropriate comments or content.
+3. Temporary restrictions on participation in project discussions.
+4. Rejection of contributions that violate project standards.
+5. Temporary or permanent removal from project participation in serious cases.
+
+All enforcement decisions should be fair, proportionate, and focused on maintaining a healthy project environment.
+
+## 8. Scope
+
+This Code of Conduct applies to all activities related to DailyFlow, including:
+
+- GitHub repositories.
+- Issues and bug reports.
+- Pull requests and code reviews.
+- Project discussions.
+- Documentation contributions.
+- Other communication spaces where someone represents the DailyFlow project.
+
+## 9. Community Participation
+
+DailyFlow encourages developers, students, learners, and open-source contributors to participate in improving the project.
+
+Everyone is encouraged to share ideas, report problems, suggest new features, improve documentation, and contribute code in a respectful manner.
+
+We believe that collaboration and knowledge sharing help create better software and stronger development communities.
+
+## 10. Acknowledgment
+
+By contributing to or participating in the DailyFlow project, you agree to follow this Code of Conduct.
+
+Thank you for helping make DailyFlow a respectful, collaborative, and welcoming project.
+
+---
+
+**Project Name:** DailyFlow
+**Maintainer:** Waqas Khan
+**GitHub Repository:** https://github.com/khanwaqas444/dailyflow-frontend
+**Document:** Code of Conduct

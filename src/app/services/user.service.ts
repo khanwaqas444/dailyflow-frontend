@@ -28,7 +28,7 @@ export interface UserProfileResponse {
 export class UserService {
 
   private readonly apiUrl =
-    'http://localhost:8080/api/v1/users';
+    'https://api-gateway-27wn.onrender.com/api/v1/users';
 
   constructor(private http: HttpClient) {}
 

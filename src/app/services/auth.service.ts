@@ -28,7 +28,7 @@ export interface AuthResponse {
 export class AuthService {
 
   private readonly apiUrl =
-    'http://localhost:8080/api/v1/auth';
+     'https://api-gateway-27wn.onrender.com/api/v1/auth';
 
   private readonly tokenKey = 'dailyflow-token';
   private readonly userKey = 'dailyflow-user';

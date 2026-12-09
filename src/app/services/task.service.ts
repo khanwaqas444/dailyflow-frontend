@@ -31,7 +31,7 @@ interface TaskApiResponse {
 })
 export class TaskService {
 
-  private readonly apiUrl = 'http://localhost:8080/api/v1/tasks';
+  private readonly apiUrl = 'https://api-gateway-27wn.onrender.com/api/v1/tasks';
 
   private tasksSubject = new BehaviorSubject<Task[]>([]);
   tasks$ = this.tasksSubject.asObservable();
